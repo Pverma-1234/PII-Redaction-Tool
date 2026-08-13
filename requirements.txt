@@ -1,0 +1,11 @@
+python-docx>=1.1.0
+spacy>=3.7.0
+faker>=24.0.0
+pytest>=8.0.0
+
+# spaCy model — download separately:
+#   python -m spacy download en_core_web_lg   (741 MB, best NER accuracy)
+#   python -m spacy download en_core_web_md   ( 43 MB, balanced)
+#   python -m spacy download en_core_web_sm   ( 12 MB, fast, CI/testing)
+#
+# Override at runtime: SPACY_MODEL=en_core_web_sm python main.py

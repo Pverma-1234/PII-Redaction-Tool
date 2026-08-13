@@ -1,0 +1,30 @@
+@"
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment / secrets
+.env
+.env.*
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+pip-temp/
+.pytest_cache/
+
+# Original/private input documents
+input/
+*.docx
+
+# Generated redacted/output documents
+output/
+
+# Evaluation runtime results
+evaluation/results.json
+"@ | Set-Content .gitignore
+evaluation/ground_truth.json
+evaluation/results.json
