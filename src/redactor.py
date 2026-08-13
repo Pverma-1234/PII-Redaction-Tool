@@ -114,6 +114,22 @@ def redact_docx(
     return report
 
 
+def redact_document(
+    input_path: str,
+    output_path: str,
+    model_name: str = "en_core_web_sm",
+    seed: int = 42,
+) -> RedactionReport:
+    """
+    High-level entry point: loads detector & faker, redacts *input_path*,
+    and writes redacted document to *output_path*.
+    """
+    detector = PIIDetector(spacy_model=model_name)
+    registry = FakerRegistry(seed=seed)
+    return redact_docx(input_path, output_path, detector, registry)
+
+
+
 # ---------------------------------------------------------------------------
 # Internal helpers
 # ---------------------------------------------------------------------------

@@ -43,8 +43,14 @@ A high-precision, structure-preserving PII Detection and Redaction engine for Mi
 
 ## Usage
 
-### 1. Full Document Redaction
-Redact PII in input DOCX and save redacted output:
+### 1. Interactive Streamlit Web Application
+Launch the web interface for interactive document upload, PII detection summary, and one-click redacted file download:
+```bash
+streamlit run app.py
+```
+
+### 2. Full Document Redaction (CLI)
+Redact PII in input DOCX and save redacted output via command line:
 ```bash
 python main.py --model en_core_web_sm
 ```
@@ -53,13 +59,13 @@ python main.py --model en_core_web_sm
 python main.py --input input/my_doc.docx --output output/my_doc_redacted.docx
 ```
 
-### 2. Detection Summary Mode
+### 3. Detection Summary Mode
 Print PII detection counts without generating an output file:
 ```bash
 python main.py --summary-only
 ```
 
-### 3. Synthetic Detector Test Suite
+### 4. Synthetic Detector Test Suite
 Test detector recognition across all 9 categories using synthetic test cases:
 ```bash
 python evaluation/test_detector.py
@@ -131,6 +137,7 @@ PII-Redaction-Tool/
 ├── tests/
 │   ├── test_baseline_sanity.py
 │   └── test_pii_units.py
+├── app.py
 ├── main.py
 ├── evaluate.py
 ├── config.py
